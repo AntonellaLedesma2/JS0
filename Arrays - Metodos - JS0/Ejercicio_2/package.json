@@ -1,0 +1,16 @@
+{
+  "name": "ejercicio-2-pop",
+  "version": "1.0.0",
+  "description": "Proyecto independiente para evaluar el metodo pop",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método reverse()</title>
+    <style>
+        body { background-color: #1e1e1e; color: #ffffff; font-family: 'Segoe UI', sans-serif; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #1abc9c; font-size: 2.5rem; margin-bottom: 5px; }
+        .header p { color: #8a8a8a; margin-top: 0; }
+        .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .card { border: 1px solid #333; border-radius: 6px; padding: 20px; background-color: #181818; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-1 { border-color: #1abc9c; } .card-2 { border-color: #9b59b6; } .card-3 { border-color: #e67e22; }
+        .card h3 { margin-top: 0; font-size: 1.1rem; }
+        .card-1 h3 { color: #1abc9c; } .card-2 h3 { color: #9b59b6; } .card-3 h3 { color: #e67e22; }
+        .card p { color: #aaaaaa; font-size: 0.9rem; min-height: 50px; }
+        .btn-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { background: transparent; border: 1px solid #555; color: #888; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-action { color: #fff; }
+        .card-1 .btn-action { background-color: #1abc9c; border: none; }
+        .card-2 .btn-action { background-color: #9b59b6; border: none; }
+        .card-3 .btn-action { background-color: #e67e22; border: none; }
+        .output-title { font-size: 0.75rem; color: #8a8a8a; letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase; }
+        .terminal { background-color: #141414; border: 1px solid #2d2d2d; border-radius: 6px; padding: 25px; font-family: 'Courier New', monospace; position: relative; min-height: 120px; }
+        .live-badge { position: absolute; top: 15px; right: 15px; background-color: #e74c3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+        .console-line { margin: 8px 0; color: #1abc9c; }
+        .console-item { color: #fff; margin-left: 15px; }
+        .console-result { color: #eaf0f1; background-color: #2c3e50; padding: 6px; border-radius: 4px; display: inline-block; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Método reverse()</h1>
+        <p>Inversión total posicional de elementos en un array</p>
+    </div>
+
+    <div class="grid-container">
+        <div class="card card-1">
+            <h3>🔤 1. Invertir Letras</h3>
+            <p>Toma una secuencia ordenada de caracteres y voltea su orden de atrás hacia adelante.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Limpiar</button>
+                <button class="btn btn-action" onclick="ejecutarInversion(1)">Invertir</button>
+            </div>
+        </div>
+        <div class="card card-2">
+            <h3>🔢 2. Invertir Números</h3>
+            <p>Invierte de forma posicional rápida un array compuesto por números enteros simples.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Limpiar</button>
+                <button class="btn btn-action" onclick="ejecutarInversion(2)">Invertir</button>
+            </div>
+        </div>
+        <div class="card card-3">
+            <h3>✏️ 3. Revertir un String</h3>
+            <p>Convierte una palabra en array, aplica reverse() y la une de vuelta para dar vuelta el texto.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Limpiar</button>
+                <button class="btn btn-action" onclick="ejecutarInversion(3)">Invertir</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="output-title">Pantalla de Salida (Output)</div>
+    <div class="terminal">
+        <span class="live-badge">Live</span>
+        <div id="contenido-terminal">
+            <span style="color: #8a8a8a;">// Selecciona una opción para procesar con reverse()...</span>
+        </div>
+    </div>
+    <script src="punto14.js"></script>
+
+    <!-- Botón Scroll To Top -->
+    <button id="btnScrollTop" title="Volver arriba" style="
+        display: none;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: #0dcaf0;
+        color: #000;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+    ">↑</button>
+
+    <script>
+        const btnScrollTop = document.getElementById('btnScrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnScrollTop.style.display = 'block';
+                setTimeout(() => { btnScrollTop.style.opacity = '1'; btnScrollTop.style.transform = 'scale(1)'; }, 10);
+            } else {
+                btnScrollTop.style.opacity = '0';
+                btnScrollTop.style.transform = 'scale(0.8)';
+                setTimeout(() => { if (window.scrollY <= 300) btnScrollTop.style.display = 'none'; }, 300);
+            }
+        });
+        btnScrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>

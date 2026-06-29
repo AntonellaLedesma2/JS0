@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Operaciones con pop()</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Script de lógica -->
+    <script src="punto2.js" defer></script>
+</head>
+<body data-bs-theme="dark" class="bg-body-tertiary text-body" style="min-height: 100vh;">
+
+    <!-- Cambié a container-fluid con px-4 para que use todo el ancho de la pantalla de forma prolija -->
+    <div class="container-fluid px-4 py-5">
+        
+        <!-- Botón de Modo Día / Noche -->
+        <div class="d-flex justify-content-end mb-4">
+            <button id="btnTema" class="btn btn-outline-secondary rounded-pill px-3">
+                ☀️ Modo Día
+            </button>
+        </div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-danger">Método pop()</h1>
+            <p class="text-muted">Eliminación de elementos al final de un array</p>
+        </header>
+
+        <!-- Se ajustaron las columnas a col-xl-4 para pantallas muy grandes, aprovechando todo el ancho -->
+        <div class="row g-4 mb-4">
+            
+            <!-- Operación 1: Animales -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-danger shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-danger">🦁 1. Array Animales</h5>
+                            <p class="card-text text-muted">Elimina el último animal de la lista actual utilizando la función pop().</p>
+                        </div>
+                        <button id="btnAnimales" class="btn btn-outline-danger w-100 mt-4 py-2">Eliminar Último</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operación 2: Lista de Compras -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-warning shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-warning">🛒 2. Lista de Compras</h5>
+                            <p class="card-text text-muted">Quita el último producto guardado del supermercado y despliega en pantalla cuál fue.</p>
+                        </div>
+                        <button id="btnCompras" class="btn btn-outline-warning w-100 mt-4 py-2">Quitar y Mostrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operación 3: Bucle While -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-info shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-info">🔄 3. Vaciar con While</h5>
+                            <p class="card-text text-muted">Aplica un ciclo repetitivo while que ejecuta pop() dinámicamente hasta dejar el array en cero.</p>
+                        </div>
+                        <button id="btnVaciar" class="btn btn-outline-info w-100 mt-4 py-2">Vaciar Todo</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Consola de Resultados en Pantalla (Ahora también ocupa todo el ancho) -->
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold font-monospace text-uppercase small text-muted">Pantalla de Salida (Output)</span>
+                <span class="badge bg-danger rounded-pill">Live</span>
+            </div>
+            <div class="card-body p-4 bg-dark text-success rounded-bottom">
+                <div id="resultado" class="font-monospace fs-5 py-2">
+                    <span class="text-secondary small">// Presiona cualquier botón para ejecutar las acciones...</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Botón Scroll To Top -->
+    <button id="btnScrollTop" title="Volver arriba" style="
+        display: none;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: #0dcaf0;
+        color: #000;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+    ">↑</button>
+
+    <script>
+        const btnScrollTop = document.getElementById('btnScrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnScrollTop.style.display = 'block';
+                setTimeout(() => { btnScrollTop.style.opacity = '1'; btnScrollTop.style.transform = 'scale(1)'; }, 10);
+            } else {
+                btnScrollTop.style.opacity = '0';
+                btnScrollTop.style.transform = 'scale(0.8)';
+                setTimeout(() => { if (window.scrollY <= 300) btnScrollTop.style.display = 'none'; }, 300);
+            }
+        });
+        btnScrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>

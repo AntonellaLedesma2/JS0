@@ -1,0 +1,13 @@
+{
+  "name": "ejercicio-6-slice",
+  "version": "1.0.0",
+  "description": "Proyecto independiente para evaluar el metodo slice",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

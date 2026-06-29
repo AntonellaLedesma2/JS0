@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método includes()</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #f1c40f;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        .header p {
+            color: #8a8a8a;
+            margin-top: 0;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 20px;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-1 { border-color: #f1c40f; }
+        .card-2 { border-color: #2980b9; }
+        .card-3 { border-color: #1abc9c; }
+
+        .card h3 { margin-top: 0; font-size: 1.1rem; }
+        .card-1 h3 { color: #f1c40f; }
+        .card-2 h3 { color: #3498db; }
+        .card-3 h3 { color: #1abc9c; }
+
+        .card p { color: #aaaaaa; font-size: 0.9rem; min-height: 50px; }
+        
+        .btn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #888;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-action { color: #fff; }
+        .card-1 .btn-action { background-color: #f1c40f; color: #000; border: none; }
+        .card-2 .btn-action { background-color: #2980b9; border: none; }
+        .card-3 .btn-action { background-color: #00bcd4; border: none; }
+
+        /* Pantalla de Salida */
+        .output-title {
+            font-size: 0.75rem;
+            color: #8a8a8a;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .terminal {
+            background-color: #141414;
+            border: 1px solid #2d2d2d;
+            border-radius: 6px;
+            padding: 25px;
+            font-family: 'Courier New', Courier, monospace;
+            position: relative;
+            min-height: 120px;
+        }
+        .live-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .console-line { margin: 8px 0; color: #3498db; }
+        .console-item { color: #fff; margin-left: 15px; }
+        .console-item span { color: #3498db; }
+        .console-result { color: #2ecc71; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Método includes()</h1>
+        <p>Verificación de existencia de elementos (retorna true o false) sin modificar el original</p>
+    </div>
+
+    <div class="grid-container">
+        <div class="card card-1">
+            <h3>🔑 1. Buscar "admin"</h3>
+            <p>Comprueba si el rol "admin" se encuentra registrado dentro de la lista de usuarios.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Ver Original</button>
+                <button class="btn btn-action" onclick="ejecutarVerificacion(1)">Verificar</button>
+            </div>
+        </div>
+
+        <div class="card card-2">
+            <h3>🎨 2. Buscar Color "verde"</h3>
+            <p>Verifica de manera boicoteada si el color "verde" existe actualmente en la paleta.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Ver Original</button>
+                <button class="btn btn-action" onclick="ejecutarVerificacion(2)">Verificar</button>
+            </div>
+        </div>
+
+        <div class="card card-3">
+            <h3>➕ 3. Validar antes de Sumar</h3>
+            <p>Comprueba si el número 99 ya existe. Si no está presente, se añade de manera segura.</p>
+            <div class="btn-container">
+                <button class="btn" onclick="limpiarPantalla()">Ver Original</button>
+                <button class="btn btn-action" onclick="ejecutarVerificacion(3)">Verificar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="output-title">Pantalla de Salida (Output)</div>
+    <div class="terminal">
+        <span class="live-badge">Live</span>
+        <div id="contenido-terminal">
+            <span style="color: #8a8a8a;">// Selecciona una opción de arriba para ejecutar el método includes()...</span>
+        </div>
+    </div>
+
+    <script src="punto8.js"></script>
+
+    <!-- Botón Scroll To Top -->
+    <button id="btnScrollTop" title="Volver arriba" style="
+        display: none;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: #0dcaf0;
+        color: #000;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+    ">↑</button>
+
+    <script>
+        const btnScrollTop = document.getElementById('btnScrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnScrollTop.style.display = 'block';
+                setTimeout(() => { btnScrollTop.style.opacity = '1'; btnScrollTop.style.transform = 'scale(1)'; }, 10);
+            } else {
+                btnScrollTop.style.opacity = '0';
+                btnScrollTop.style.transform = 'scale(0.8)';
+                setTimeout(() => { if (window.scrollY <= 300) btnScrollTop.style.display = 'none'; }, 300);
+            }
+        });
+        btnScrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>

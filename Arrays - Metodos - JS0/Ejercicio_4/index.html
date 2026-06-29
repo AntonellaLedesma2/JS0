@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4 - Operaciones con shift()</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Script de lógica -->
+    <script src="punto4.js" defer></script>
+</head>
+<body data-bs-theme="dark" class="bg-body-tertiary text-body" style="min-height: 100vh;">
+
+    <div class="container-fluid px-4 py-5">
+        
+        <!-- Botón de Modo Día / Noche -->
+        <div class="d-flex justify-content-end mb-4">
+            <button id="btnTema" class="btn btn-outline-secondary rounded-pill px-3">
+                ☀️ Modo Día
+            </button>
+        </div>
+
+        <!-- Encabezado -->
+        <header class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-success">Método shift()</h1>
+            <p class="text-muted">Eliminación del primer elemento de un array</p>
+        </header>
+
+        <!-- Tres operaciones solicitadas con controles de entrada -->
+        <div class="row g-4 mb-4">
+            
+            <!-- Operación 1: Array de Enteros -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-success shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-success">🔢 1. Array de Enteros</h5>
+                            <p class="card-text text-muted">Ingresá números enteros a la lista y luego extraé el primero.</p>
+                            
+                            <!-- Inputs para armar la lista -->
+                            <div class="input-group mt-3">
+                                <input type="number" id="inputNumero" class="form-control border-success" placeholder="Ej: 45">
+                                <button id="btnAgregarNumero" class="btn btn-success">Agregar</button>
+                            </div>
+                        </div>
+                        <button id="btnEnteros" class="btn btn-outline-success w-100 mt-4 py-2">Quitar Primer Número (shift)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operación 2: Mensajes de Chat -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-warning shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-warning">💬 2. Mensajes de Chat</h5>
+                            <p class="card-text text-muted">Simulá el envío de mensajes a la sala de chat y limpiá el más viejo.</p>
+                            
+                            <!-- Inputs para armar el chat -->
+                            <div class="input-group mt-3">
+                                <input type="text" id="inputMensaje" class="form-control border-warning" placeholder="Escribí un mensaje...">
+                                <button id="btnAgregarMensaje" class="btn btn-warning text-dark fw-bold">Enviar</button>
+                            </div>
+                        </div>
+                        <button id="btnMensajes" class="btn btn-outline-warning w-100 mt-4 py-2">Eliminar Primer Mensaje (shift)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operación 3: Cola de Atención al Cliente -->
+            <div class="col-12 col-md-4 col-xl-4">
+                <div class="card h-100 border-info shadow-sm">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="card-title text-info">🏃‍♂️ 3. Cola de Atención</h5>
+                            <p class="card-text text-muted">Anotá nuevos clientes en la fila en orden de llegada para atenderlos.</p>
+                            
+                            <!-- Inputs para armar la fila -->
+                            <div class="input-group mt-3">
+                                <input type="text" id="inputCliente" class="form-control border-info" placeholder="Nombre del cliente...">
+                                <button id="btnAgregarCliente" class="btn btn-info text-dark fw-bold">Sumar</button>
+                            </div>
+                        </div>
+                        <button id="btnCola" class="btn btn-outline-info w-100 mt-4 py-2">Atender Siguiente (shift)</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Consola de Resultados en Pantalla -->
+        <div class="card shadow">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold font-monospace text-uppercase small text-muted">Pantalla de Salida (Output)</span>
+                <span class="badge bg-danger rounded-pill">Live</span>
+            </div>
+            <div class="card-body p-4 bg-dark text-success rounded-bottom">
+                <div id="resultado" class="font-monospace fs-5 py-2">
+                    <span class="text-secondary small">// ¡Agrega elementos a las listas o presiona los botones para probar el método shift()!</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Botón Scroll To Top -->
+    <button id="btnScrollTop" title="Volver arriba" style="
+        display: none;
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: #0dcaf0;
+        color: #000;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 0;
+    ">↑</button>
+
+    <script>
+        const btnScrollTop = document.getElementById('btnScrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                btnScrollTop.style.display = 'block';
+                setTimeout(() => { btnScrollTop.style.opacity = '1'; btnScrollTop.style.transform = 'scale(1)'; }, 10);
+            } else {
+                btnScrollTop.style.opacity = '0';
+                btnScrollTop.style.transform = 'scale(0.8)';
+                setTimeout(() => { if (window.scrollY <= 300) btnScrollTop.style.display = 'none'; }, 300);
+            }
+        });
+        btnScrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
